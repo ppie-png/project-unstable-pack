@@ -1,6 +1,6 @@
 # Project Unstable Pack
 
-The rank icons of the Project Unstable server: in chat, in the tab list and above every name.
+The one texture pack of the Project Unstable server: rank icons in chat, in the tab list and above every name, and 3D decorations in the world.
 
 ![Chat with the rank icons](preview.png)
 
@@ -12,6 +12,6 @@ You pressed No and changed your mind? Select the server in your server list, pre
 
 You can also install it by hand: download the zip from the [latest release](https://github.com/ppie-png/project-unstable-pack/releases/latest), put it into your `resourcepacks` folder and turn it on under Options, Resource Packs.
 
-You need Minecraft 26.4.1. The pack is optional: without it you see small white symbols instead of the icons.
+You need Minecraft 26.4.1. The pack is optional: without it you see small white symbols instead of the icons and purple-black cubes instead of the decorations.
 
 Not an official Minecraft product. Not approved by or associated with Mojang or Microsoft.
