@@ -6,7 +6,7 @@ The rank icons of the Project Unstable server: in chat, in the tab list and abov
 
 ## Get it
 
-Join the server and press **Yes**. The game loads the pack by itself.
+Join the server and press **Yes**. The game loads the pack by itself. You have 30 seconds to choose. If you lose the connection, just join again.
 
 You pressed No and changed your mind? Select the server in your server list, press **Edit** and set **Server Resource Packs** to **Enabled**.
 
