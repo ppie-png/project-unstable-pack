@@ -1,0 +1,13 @@
+{
+  "providers": [
+    {
+      "type": "bitmap",
+      "file": "unstable:font/ranks.png",
+      "height": 8,
+      "ascent": 7,
+      "chars": [
+        "\ud83d\udc51\ud83d\udca3\ud83d\udee1\ud83d\udc9a\ud83c\udf38\ud83c\udf31\ud83c\udfa3\ud83d\udd28\ud83d\udd2e\ud83e\udd9c\ud83d\uddff\ud83e\udebd"
+      ]
+    }
+  ]
+}
