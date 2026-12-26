@@ -1,0 +1,48 @@
+{
+ "providers": [
+  {
+   "type": "space",
+   "advances": {
+    "\ue000": -1,
+    "\ue001": -2,
+    "\ue002": -4,
+    "\ue003": -8,
+    "\ue004": -16,
+    "\ue005": -32,
+    "\ue010": 1,
+    "\ue011": 2,
+    "\ue012": 4,
+    "\ue013": 8,
+    "\ue014": 16,
+    "\ue015": 32
+   }
+  },
+  {
+   "type": "bitmap",
+   "file": "unstable:font/blitz.png",
+   "height": 11,
+   "ascent": 9,
+   "chars": [
+    "\ue100"
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "unstable:font/einschlag0.png",
+   "height": 80,
+   "ascent": 80,
+   "chars": [
+    "\ue101"
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "unstable:font/einschlag1.png",
+   "height": 80,
+   "ascent": 80,
+   "chars": [
+    "\ue102"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,280 @@
+{
+ "targets": {
+  "stand": {
+   "width": 11,
+   "height": 1,
+   "persistent": true
+  },
+  "standn": {
+   "width": 11,
+   "height": 1
+  },
+  "bild": {
+   "persistent": true
+  },
+  "bildn": {},
+  "klein": {
+   "width": 480,
+   "height": 270
+  },
+  "g1": {
+   "width": 480,
+   "height": 270
+  },
+  "sanft": {
+   "width": 480,
+   "height": 270
+  },
+  "figur": {},
+  "t": {}
+ },
+ "passes": [
+  {
+   "vertex_shader": "minecraft:core/screentriangle",
+   "fragment_shader": "unstable:post/uhr",
+   "inputs": [
+    {
+     "sampler_name": "Alt",
+     "target": "stand"
+    },
+    {
+     "sampler_name": "In",
+     "target": "minecraft:main"
+    },
+    {
+     "sampler_name": "Weg",
+     "location": "unstable:wemmbu_weg",
+     "width": 228,
+     "height": 77,
+     "bilinear": false
+    }
+   ],
+   "output": "standn"
+  },
+  {
+   "vertex_shader": "minecraft:core/screentriangle",
+   "fragment_shader": "unstable:post/kopie",
+   "inputs": [
+    {
+     "sampler_name": "In",
+     "target": "standn"
+    }
+   ],
+   "output": "stand"
+  },
+  {
+   "vertex_shader": "minecraft:core/screentriangle",
+   "fragment_shader": "unstable:post/merke",
+   "inputs": [
+    {
+     "sampler_name": "Stand",
+     "target": "standn"
+    },
+    {
+     "sampler_name": "Klein",
+     "target": "minecraft:main"
+    },
+    {
+     "sampler_name": "Alt",
+     "target": "bild"
+    }
+   ],
+   "output": "bildn"
+  },
+  {
+   "vertex_shader": "minecraft:core/screentriangle",
+   "fragment_shader": "unstable:post/kopie",
+   "inputs": [
+    {
+     "sampler_name": "In",
+     "target": "bildn"
+    }
+   ],
+   "output": "bild"
+  },
+  {
+   "vertex_shader": "minecraft:core/screentriangle",
+   "fragment_shader": "unstable:post/klein",
+   "inputs": [
+    {
+     "sampler_name": "In",
+     "target": "bildn",
+     "bilinear": true
+    }
+   ],
+   "output": "klein"
+  },
+  {
+   "vertex_shader": "minecraft:core/screentriangle",
+   "fragment_shader": "unstable:post/weich",
+   "inputs": [
+    {
+     "sampler_name": "In",
+     "target": "klein",
+     "bilinear": true
+    }
+   ],
+   "output": "g1",
+   "uniforms": {
+    "Weich": [
+     {
+      "name": "Richtung",
+      "type": "vec2",
+      "value": [
+       1.0,
+       0.0
+      ]
+     },
+     {
+      "name": "Weite",
+      "type": "float",
+      "value": 0.04
+     }
+    ]
+   }
+  },
+  {
+   "vertex_shader": "minecraft:core/screentriangle",
+   "fragment_shader": "unstable:post/weich",
+   "inputs": [
+    {
+     "sampler_name": "In",
+     "target": "g1",
+     "bilinear": true
+    }
+   ],
+   "output": "sanft",
+   "uniforms": {
+    "Weich": [
+     {
+      "name": "Richtung",
+      "type": "vec2",
+      "value": [
+       0.0,
+       1.0
+      ]
+     },
+     {
+      "name": "Weite",
+      "type": "float",
+      "value": 0.04
+     }
+    ]
+   }
+  },
+  {
+   "vertex_shader": "unstable:post/figur",
+   "fragment_shader": "unstable:post/figur",
+   "inputs": [
+    {
+     "sampler_name": "Stand",
+     "target": "standn"
+    },
+    {
+     "sampler_name": "Weg",
+     "location": "unstable:wemmbu_weg",
+     "width": 228,
+     "height": 77,
+     "bilinear": false
+    },
+    {
+     "sampler_name": "Haut",
+     "location": "unstable:wemmbu_haut",
+     "width": 64,
+     "height": 64,
+     "bilinear": false
+    },
+    {
+     "sampler_name": "Fluegel",
+     "location": "unstable:wemmbu_fluegel",
+     "width": 10,
+     "height": 20,
+     "bilinear": false
+    },
+    {
+     "sampler_name": "Perle",
+     "location": "unstable:perle",
+     "width": 16,
+     "height": 16,
+     "bilinear": false
+    },
+    {
+     "sampler_name": "Sanft",
+     "target": "sanft",
+     "bilinear": true
+    }
+   ],
+   "output": "figur",
+   "uniforms": {
+    "Figur": [
+     {
+      "name": "Strahlen",
+      "type": "float",
+      "value": 8.0
+     },
+     {
+      "name": "Boden",
+      "type": "float",
+      "value": -25.7
+     }
+    ]
+   }
+  },
+  {
+   "vertex_shader": "unstable:post/wurf",
+   "fragment_shader": "unstable:post/wurf",
+   "inputs": [
+    {
+     "sampler_name": "Stand",
+     "target": "standn"
+    },
+    {
+     "sampler_name": "Weg",
+     "location": "unstable:wemmbu_weg",
+     "width": 228,
+     "height": 77,
+     "bilinear": false
+    },
+    {
+     "sampler_name": "In",
+     "target": "minecraft:main",
+     "bilinear": true
+    },
+    {
+     "sampler_name": "Alt",
+     "target": "bildn",
+     "bilinear": true
+    },
+    {
+     "sampler_name": "Sanft",
+     "target": "sanft",
+     "bilinear": true
+    },
+    {
+     "sampler_name": "Figur",
+     "target": "figur",
+     "bilinear": true
+    },
+    {
+     "sampler_name": "Perle",
+     "location": "unstable:perle",
+     "width": 16,
+     "height": 16,
+     "bilinear": false
+    }
+   ],
+   "output": "t"
+  },
+  {
+   "vertex_shader": "minecraft:core/screentriangle",
+   "fragment_shader": "unstable:post/kopie",
+   "inputs": [
+    {
+     "sampler_name": "In",
+     "target": "t"
+    }
+   ],
+   "output": "minecraft:main"
+  }
+ ]
+}

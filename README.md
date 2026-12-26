@@ -1,6 +1,6 @@
 # Project Unstable Pack
 
-The one texture pack of the Project Unstable server: rank icons in chat, in the tab list and above every name, and 3D decorations in the world.
+The one texture pack of the Project Unstable server: rank icons in chat, in the tab list and above every name, 3D decorations in the world, and the entrance when you use `/spawn`.
 
 ![Chat with the rank icons](preview.png)
 
