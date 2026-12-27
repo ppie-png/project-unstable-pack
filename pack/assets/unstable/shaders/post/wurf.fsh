@@ -56,7 +56,7 @@ bool scheibe(vec3 o, vec3 d, out vec3 n, out vec3 c) {
 }
 // nach dem Knall: jeder Texel fliegt als eigener Wuerfel in einer von vier Ebenen an dir vorbei
 bool scherben(vec3 rd, float s, out vec3 N, out vec3 c) {
-    float best = 1e5; for (int e = 0; e < 4; e++) { float f = (float(e) + 0.5) / 4.0, z = 5.4 - 5.6 * s * (0.60 + 0.80 * f) * (1.0 + 2.6 * s), w = 0.5625 * (1.0 + s * (4.0 + 7.0 * f) + 9.0 * s * s); if (z < 0.35) continue; vec2 q = rd.xy / -rd.z * z / w + 8.0, i0 = floor(q - 0.5);
+    float best = 1e5; for (int e = 0; e < 4; e++) { float f = (float(e) + 0.5) / 4.0, z = 5.4 - 5.6 * s * (0.60 + 0.80 * f) * (1.0 + 2.6 * s), w = 0.5625 * (1.0 + s * (4.0 + 7.0 * f) + 9.0 * s * s); if (z < 0.35) continue; vec2 q = rd.xy * (-1.0 / rd.z) * z / w + 8.0, i0 = floor(q - 0.5);
         for (int k = 0; k < 4; k++) { vec2 i = i0 + vec2(k & 1, k >> 1); if (i.x < 0.0 || i.y < 0.0 || i.x > 15.0 || i.y > 15.0 || int(zufall(i + 3.0) * 4.0) != e) continue; vec4 t = texelFetch(PerleSampler, ivec2(i.x, 15.0 - i.y), 0); if (t.a < 0.5) continue;
             vec3 r = vec3(zufall(i + 7.0), zufall(i + 19.0), zufall(i + 31.0)) - 0.5, m = vec3((i - 7.5 + r.xy * min(s * 3.0, 0.5)) * w, -z), a = normalize(r + 1e-3); float b = s * (7.0 + 16.0 * zufall(i + 43.0)); vec4 h = vec4(a * sin(b * 0.5), cos(b * 0.5)), hi = vec4(-h.xyz, h.w);
             float g = 0.2813 * mix(1.0, 0.62 + 0.5 * zufall(i + 57.0), min(s * 6.0, 1.0)); vec3 o = dreh(hi, -m), d = dreh(hi, rd); d += vec3(equal(d, vec3(0.0))) * 1e-6; vec3 inv = 1.0 / d, u = (-g - o) * inv, v = (g - o) * inv, lo = min(u, v), ho = max(u, v); float t0 = max(max(lo.x, lo.y), lo.z), t1 = min(min(ho.x, ho.y), ho.z);
@@ -81,7 +81,7 @@ void main() {
     if (Stoss.w > 0.0 && Stoss.w < 0.56) welt = staubwelle(welt, P, Stoss.w);
     // Perle: Flug, dann Scherben
     if (Perle.w > 0.0 && (da < 0.0 || da < KNALL + FLUG) && ab < 0.28) {
-        float s = da - KNALL; vec4 hq = vec4(-Dreh.xyz, Dreh.w); vec2 pm = Perle.xy / -Perle.z * F, pv = PerleVor.xy / -PerleVor.z * F; float nah = max(Perle.w / -Perle.z, PerleVor.w / -PerleVor.z) * F * 0.56 + length(pm - pv) + 0.01; vec4 sum = vec4(0.0), mi = vec4(2.0), ma = vec4(-1.0); int n = s > 0.0 ? 6 : 8, z = 0; float korn = fract(52.9829189 * fract(dot(gl_FragCoord.xy, vec2(0.06711056, 0.00583715))));
+        float s = da - KNALL; vec4 hq = vec4(-Dreh.xyz, Dreh.w); vec2 pm = Perle.xy * (-F / Perle.z), pv = PerleVor.xy * (-F / PerleVor.z); float nah = max(-Perle.w / Perle.z, -PerleVor.w / PerleVor.z) * F * 0.56 + length(pm - pv) + 0.01; vec4 sum = vec4(0.0), mi = vec4(2.0), ma = vec4(-1.0); int n = s > 0.0 ? 6 : 8, z = 0; float korn = fract(52.9829189 * fract(dot(gl_FragCoord.xy, vec2(0.06711056, 0.00583715))));
         if (s > 0.0 || length(P - pm) < nah) for (int i = 0; i < n; i++) {
             float k = fract(korn + float(i) * 0.6180340); vec3 rd = normalize(vec3(P + (fract(0.5 + float(i) * vec2(0.7548777, 0.5698403)) - 0.5) / OutSize.y, -F)), N, c; bool hit;
             if (s > 0.0) hit = scherben(rd, max(s - k * 0.010, 0.0), N, c); else { vec3 m = mix(Perle.xyz, PerleVor.xyz, k), sk = vec3(1.0, -1.0, 1.0) / (Perle.w / 16.0); hit = scheibe(dreh(hq, -m) * sk + vec3(8.0, 8.0, 0.5), dreh(hq, rd) * sk, N, c); N = dreh(Dreh, N * vec3(1.0, -1.0, 1.0)); }

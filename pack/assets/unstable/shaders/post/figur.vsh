@@ -30,6 +30,7 @@ void mitten(vec4 h[11], out vec3 m[9]) {
 }
 // Halbmesser einer Kugel im Bild, auch weit aussen im Weitwinkel
 float weite(vec3 c, float r) { float d = length(c), sa = min(r / d, 0.99), ca = sqrt(1.0 - sa * sa), ct = -c.z / d, st = sqrt(max(0.0, 1.0 - ct * ct)), n = ct * ca - st * sa; return n < 0.12 ? 9.0 : 0.8 * sa / (ct * n) + 0.011; }
+// Nie durch einen Ausdruck mit Minus teilen: Manche Grafiktreiber verlieren es, dann sitzt alles gespiegelt
 // die Haltung wird einmal je Bild gelesen, nicht je Bildpunkt
 void main() {
     vec2 p = fullscreen_triangle_position(); gl_Position = vec4(p, 0.0, 1.0); texCoord = p * 0.5 + 0.5;
@@ -39,6 +40,6 @@ void main() {
     Rest = uvec4(floatBitsToUint(grund.x), floatBitsToUint(grund.y), packe(lesen4(WegSampler, a, 66)), packe(lesen4(WegSampler, a, 70)));
     vec4 h[11], g[11]; lies(a, h); lies(b, g); if (t >= wert(WegSampler, 3, 59) * 4.0) h[9].x = 0.0; // ab dem Loslassen zeichnet wurf.fsh die Perle
     vec3 m[9], n[9]; mitten(h, m); mitten(g, n); float r[9] = float[9](7.7, 8.2, 6.8 * max(h[8].x * 2.0, 1.0), 6.8 * max(h[8].y * 2.0, 1.0), 6.8 * max(h[7].z * 2.0, 1.0), 6.8 * max(h[7].w * 2.0, 1.0), 14.3, 14.3, h[9].x * 14.5); uint u[9];
-    for (int i = 0; i < 9; i++) { vec3 c = (m[i] + n[i]) * 0.5; float e = r[i] + length(m[i] - n[i]) * 0.5; vec3 k = r[i] < 0.01 ? vec3(0.0) : c.z > -e - 1.5 ? vec3(0.0, 0.0, 9.0) : vec3(c.xy / -c.z * 0.8, weite(c, e)); uvec3 z = uvec3(clamp(vec3(k.xy / 3.2 + 0.5, k.z / 3.2), 0.0, 1.0) * 1023.0 + 0.5); u[i] = z.x | z.y << 10u | z.z << 20u; }
+    for (int i = 0; i < 9; i++) { vec3 c = (m[i] + n[i]) * 0.5; float e = r[i] + length(m[i] - n[i]) * 0.5; vec3 k = r[i] < 0.01 ? vec3(0.0) : c.z > -e - 1.5 ? vec3(0.0, 0.0, 9.0) : vec3(c.xy * (-0.8 / c.z), weite(c, e)); uvec3 z = uvec3(clamp(vec3(k.xy / 3.2 + 0.5, k.z / 3.2), 0.0, 1.0) * 1023.0 + 0.5); u[i] = z.x | z.y << 10u | z.z << 20u; }
     for (int i = 0; i < 11; i++) { Jetzt[i] = h[i]; Davor[i] = g[i]; } for (int i = 0; i < 3; i++) Kreis[i] = uvec3(u[i * 3], u[i * 3 + 1], u[i * 3 + 2]);
 }

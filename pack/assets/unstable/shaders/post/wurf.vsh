@@ -20,10 +20,11 @@ layout(location = 27) flat out vec4 StossTempo;
 const float KNALL = 0.085;
 vec4 mal(vec4 a, vec4 b) { return vec4(a.w * b.xyz + b.w * a.xyz + cross(a.xyz, b.xyz), a.w * b.w - dot(a.xyz, b.xyz)); }
 vec4 um(vec3 achse, float w) { return vec4(normalize(achse) * sin(w * 0.5), cos(w * 0.5)); }
+// Nie durch einen Ausdruck mit Minus teilen: Manche Grafiktreiber verlieren es, dann sitzt alles gespiegelt
 // Flugbahn: erst schnell aus der Hand, dann Zeitlupe, beim Treffer ins Gesicht
 vec4 perle(float t, float da, vec3 los, float ab) {
     float u = t - ab; if (u < 0.0) return vec4(0.0); float s = 0.36 * (1.0 - exp(-u / 0.020)) + 0.64 * (1.0 - pow(1.0 - clamp(u / 0.86, 0.0, 1.0), 1.5)), q = 1.0 - exp(-u / 0.055);
-    vec3 h = vec3(0.35, 0.10 + 0.12 * sin(t * 2.6), -12.4 + 1.0 * (1.0 - exp(-max(u - 0.7, 0.0) * 0.8))); float z = mix(los.z, h.z, s); vec2 b = mix(los.xy / -los.z, h.xy / -h.z, q) + vec2(0.0, 1.0 * q * (1.0 - q)); vec3 p = vec3(b * -z, z);
+    vec3 h = vec3(0.35, 0.10 + 0.12 * sin(t * 2.6), -12.4 + 1.0 * (1.0 - exp(-max(u - 0.7, 0.0) * 0.8))); float z = mix(los.z, h.z, s); vec2 b = mix(los.xy * (-1.0 / los.z), h.xy * (-1.0 / h.z), q) + vec2(0.0, 1.0 * q * (1.0 - q)); vec3 p = vec3(b * -z, z);
     if (da >= 0.0) { float x = clamp(da / KNALL, 0.0, 1.0); p = mix(p, vec3(0.0, 0.0, -5.4), x * x * (0.35 + 0.65 * x)); }
     return vec4(p, 9.0);
 }

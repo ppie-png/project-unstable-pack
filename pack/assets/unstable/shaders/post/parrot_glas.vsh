@@ -14,7 +14,7 @@ layout(location = 3) flat out uvec4 Kreis[16];
 // Wo eine Scherbe im Bild sein kann: Mitte und Halbmesser, je zehn Bit
 uint kreis(int i, vec2 asp, float s) {
     vec2 c; float r; platz(i, asp, c, r); if (r <= 0.0) return 0u; vec3 m, n; vec4 q; scherbe(i, c, s, m, q); scherbe(i, c, max(s - 0.010, 0.0), n, q); if (m.z > -0.10) return 0u;
-    vec2 a = m.xy / -m.z * GF, b = n.xy / -n.z * GF; float e = r / max(-m.z - r * 0.7, 0.10) * GF + length(a - b) + 0.02; if (abs(a.x) - e > asp.x * 0.5 || abs(a.y) - e > 0.5) return 0u;
+    vec2 a = m.xy * (-GF / m.z), b = n.xy * (-GF / n.z); float e = r / max(-m.z - r * 0.7, 0.10) * GF + length(a - b) + 0.02; if (abs(a.x) - e > asp.x * 0.5 || abs(a.y) - e > 0.5) return 0u;
     uvec3 z = uvec3(clamp(vec3(a / 6.0 + 0.5, e / 3.0), 0.0, 1.0) * 1023.0 + 0.5); return z.x | z.y << 10u | max(z.z, 1u) << 20u;
 }
 void main() {

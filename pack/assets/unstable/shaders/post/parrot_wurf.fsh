@@ -45,7 +45,7 @@ void main() {
     vec3 welt = mix(texture(AltSampler, spiegel(K)).rgb, texture(SanftSampler, spiegel(K)).rgb, Zeit.x * bleibt);
     // Perle im Flug, hinter der Figur
     if (Perle.w > 0.0 && ab < 0.28) {
-        vec4 hq = vec4(-Dreh.xyz, Dreh.w); vec2 pm = Perle.xy / -Perle.z * F, pv = PerleVor.xy / -PerleVor.z * F; float nah = max(Perle.w / -Perle.z, PerleVor.w / -PerleVor.z) * F * 0.56 + length(pm - pv) + 0.01; vec4 sum = vec4(0.0), mi = vec4(2.0), ma = vec4(-1.0); int z = 0; float korn = fract(52.9829189 * fract(dot(gl_FragCoord.xy, vec2(0.06711056, 0.00583715))));
+        vec4 hq = vec4(-Dreh.xyz, Dreh.w); vec2 pm = Perle.xy * (-F / Perle.z), pv = PerleVor.xy * (-F / PerleVor.z); float nah = max(-Perle.w / Perle.z, -PerleVor.w / PerleVor.z) * F * 0.56 + length(pm - pv) + 0.01; vec4 sum = vec4(0.0), mi = vec4(2.0), ma = vec4(-1.0); int z = 0; float korn = fract(52.9829189 * fract(dot(gl_FragCoord.xy, vec2(0.06711056, 0.00583715))));
         if (length(P - pm) < nah) { for (int i = 0; i < 8; i++) { float k = fract(korn + float(i) * 0.6180340); vec3 rd = normalize(vec3(P + (fract(0.5 + float(i) * vec2(0.7548777, 0.5698403)) - 0.5) / OutSize.y, -F)), N, c, m = mix(Perle.xyz, PerleVor.xyz, k), sk = vec3(1.0, -1.0, 1.0) / (Perle.w / 16.0); bool hit = scheibe(dreh(hq, -m) * sk + vec3(8.0, 8.0, 0.5), dreh(hq, rd) * sk, N, c); N = dreh(Dreh, N * vec3(1.0, -1.0, 1.0));
             vec4 e = hit ? vec4(licht(c, N, rd, oben, unten, hell), 1.0) : vec4(0.0); sum += e; mi = min(mi, e); ma = max(ma, e); z++; if (i == 2 && all(lessThan(ma - mi, vec4(0.035)))) break; }
         sum /= float(max(z, 1)); if (ab >= 0.0) sum *= step(zufall(floor(P * 90.0)), 1.0 - ab / 0.28); welt = welt * (1.0 - sum.a) + sum.rgb; }
