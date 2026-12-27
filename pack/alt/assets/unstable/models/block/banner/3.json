@@ -1,0 +1,1 @@
+{"textures":{"eigen":"unstable:block/banner","particle":"unstable:block/banner"},"elements":[{"from":[2.3193,-12.5158,9.895],"to":[13.6807,-9.1073,9.895],"faces":{"south":{"texture":"#eigen","uv":[0.0625,8.0625,6.3125,9.9375]}}}],"display":{"fixed":{"scale":[4,4,4],"rotation":[4.0,0.0,-0.0]}}}

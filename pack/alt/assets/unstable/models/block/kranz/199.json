@@ -1,0 +1,1 @@
+{"textures":{"eigen":"unstable:block/kranz","particle":"unstable:block/kranz"},"elements":[{"from":[11.2041,15.7072,15.9],"to":[12.2041,16.7072,15.9],"light_emission":8,"faces":{"south":{"texture":"#eigen","uv":[3.6875,4.9375,3.75,5.0]},"north":{"texture":"#eigen","uv":[3.6875,4.9375,3.75,5.0]}}}],"display":{"fixed":{"scale":[1.0,1.0,1.0],"rotation":[-0.0,0.0,-1.6393]}}}

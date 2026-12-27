@@ -12,6 +12,6 @@ You pressed No and changed your mind? Select the server in your server list, pre
 
 You can also install it by hand: download the zip from the [latest release](https://github.com/ppie-png/project-unstable-pack/releases/latest), put it into your `resourcepacks` folder and turn it on under Options, Resource Packs.
 
-You need Minecraft 26.4.1. The pack is optional: without it you see small white symbols instead of the icons and purple-black cubes instead of the decorations.
+It works with Minecraft 1.21.4 to 26.4.1. The entrance needs 26.4 or newer. The pack is optional: without it you see small white symbols instead of the icons and purple-black cubes instead of the decorations.
 
 Not an official Minecraft product. Not approved by or associated with Mojang or Microsoft.

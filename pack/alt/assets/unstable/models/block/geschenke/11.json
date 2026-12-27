@@ -1,0 +1,1 @@
+{"textures":{"eigen":"unstable:block/geschenke","particle":"unstable:block/geschenke"},"elements":[{"from":[4.4868,25.3673,11.9544],"to":[7.1868,26.2673,11.9544],"faces":{"south":{"texture":"#eigen","uv":[5.875,9.0,6.0,9.125]},"north":{"texture":"#eigen","uv":[5.875,9.0,6.0,9.125]}}}],"display":{"fixed":{"scale":[1.0,1.0,1.0],"rotation":[-28.233,7.0585,3.7749]}}}

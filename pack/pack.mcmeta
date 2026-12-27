@@ -1,7 +1,25 @@
 {
   "pack": {
     "description": "Project Unstable: rank icons",
-    "min_format": 104,
-    "max_format": 9999
+    "min_format": 46,
+    "max_format": 9999,
+    "pack_format": 46,
+    "supported_formats": [
+      46,
+      9999
+    ]
+  },
+  "overlays": {
+    "entries": [
+      {
+        "directory": "alt",
+        "formats": [
+          46,
+          74
+        ],
+        "min_format": 46,
+        "max_format": 74
+      }
+    ]
   }
 }

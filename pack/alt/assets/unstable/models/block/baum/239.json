@@ -1,0 +1,1 @@
+{"textures":{"eigen":"unstable:block/baum","particle":"unstable:block/baum"},"elements":[{"from":[7.4355,17.9659,5.2231],"to":[10.4202,17.9659,8.2078],"faces":{"up":{"texture":"#eigen","uv":[12.25,4.25,12.9375,4.9375]},"down":{"texture":"#eigen","uv":[13.0625,4.25,13.75,4.9375]}}}],"display":{"fixed":{"scale":[3.6854,3.6854,3.6854],"rotation":[6.7319,0.8105,24.1495]}}}

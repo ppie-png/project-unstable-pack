@@ -1,0 +1,1 @@
+{"textures":{"eigen":"unstable:block/lichterkette","particle":"unstable:block/lichterkette"},"elements":[{"from":[17.4618,1.4873,14.5667],"to":[17.4618,8.5273,20.3267],"faces":{"east":{"texture":"#eigen","uv":[7.0,0.125,8.125,1.5]},"west":{"texture":"#eigen","uv":[8.375,0.125,9.5,1.5]}}}],"display":{"fixed":{"scale":[1.5625,1.5625,1.5625],"rotation":[-5.2445,31.9673,22.3499]}}}
