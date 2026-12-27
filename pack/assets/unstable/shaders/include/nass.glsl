@@ -13,7 +13,7 @@ void tropfen(int i, float t, float s, vec3 mund, float phi, out vec3 m, out floa
     if (i > 47) { // Splitter der Perle
         float u = s - PLATSCH; if (u < 0.0 || u > 0.55) return; vec3 d = normalize(vec3(a - 0.5, b - 0.5, (c - 0.5) * 0.7)); float x = 1.0 - exp(-u / 0.10); m = vec3(-4.2, 2.0, -15.5) + d * (3.0 + 13.0 * e) * x + vec3(0.0, 0.0, -14.0 * u); r = (0.42 + 0.5 * hz(i, 5.0)) * (1.0 - smoothstep(0.28, 0.55, u)); return; }
     if (s < PLATSCH) { // aus dem Eimer hinter dir her
-        float u = t - 2.50 - 0.018 * float(i); if (i > 21 || u < 0.0) return; float x = clamp(u / 0.60, 0.0, 1.0); x = 1.0 - (1.0 - x) * (1.0 - x); vec3 z = vec3(3.5 + 11.0 * a, -6.0 + 13.0 * b, -(19.0 + 20.0 * c)); m = mix(mund, z, x) + vec3(sin(t * 5.0 + w), cos(t * 4.3 + w * 2.0), sin(t * 3.7 + w * 3.0)) * 0.7 * x; r = g * 0.85 * smoothstep(0.0, 0.10, u); r = fein(r, m); return; }
+        float u = t - 2.50 - 0.018 * float(i); if (i > 21 || u < 0.0) return; float x = clamp(u / 0.60, 0.0, 1.0); x = 1.0 - (1.0 - x) * (1.0 - x); vec3 z = vec3(3.5 + 11.0 * a, -6.0 + 13.0 * b, -(19.0 + 20.0 * c)); m = mix(mund, z, x) + vec3(0.0, 30.0 * x * (1.0 - x), 0.0) + vec3(sin(t * 5.0 + w), cos(t * 4.3 + w * 2.0), sin(t * 3.7 + w * 3.0)) * 0.7 * x; r = g * 0.85 * smoothstep(0.0, 0.10, u); r = fein(r, m); return; }
     if (s < 0.50 && i < 26) { // Krone vom Platscher, an den Waenden hoch
         float u = s - PLATSCH, x = 1.0 - exp(-u / 0.13), R = mix(8.0, 15.0, sqrt(b)); vec2 d = vec2(cos(w), sin(w)); d /= pow(max(abs(d.x), abs(d.y)), 0.6); m = vec3(d * R, -(8.0 + 6.0 * c) - (18.0 + 62.0 * e) * x); r = g * 1.25 * (1.0 - smoothstep(0.24, 0.40, u)); r = fein(r, m); return; }
     if (s < AUS + 0.02) { // im Strahl: Du schiesst an ihnen vorbei

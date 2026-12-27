@@ -40,11 +40,12 @@ bool fluegel(vec3 d, float h, out vec3 c) {
     vec2 o = vec2(BL, -h - 0.4), e = vec2(d.x * s, d.y); vec3 v = vec3(e.x * cs + e.y * sn, -e.x * sn + e.y * cs, d.z), q = vec3(-(o.x * cs + o.y * sn), o.x * sn - o.y * cs, 0.0); v += vec3(equal(v, vec3(0.0))) * 1e-6; vec3 inv = 1.0 / v, a = (vec3(-3.0, -BL, -BL) - q) * inv, b = (vec3(0.0, 0.0, BL) - q) * inv, lo = min(a, b), hi = max(a, b); float t = max(max(lo.x, lo.y), lo.z); if (min(min(hi.x, hi.y), hi.z) < t || t <= 0.0) return false;
     vec3 p = q + v * t; bool innen = lo.x == t; if (innen && w > 1.1) { c = rasen(d.xz * t); return true; } c = texelFetch(StoffSampler, ivec2(0, 16) + ivec2(clamp(innen ? vec2(fract(p.z / BL), -p.y / BL) : vec2(fract(p.z / BL), 0.55), 0.0, 0.999) * 16.0), 0).rgb * (innen ? 0.95 : 0.55); return true;
 }
-vec3 altewelt(vec3 d, float h) {
-    float t; vec3 c; if (h > 0.0) {
+// vor = der Strahl endet an Holz oder Wand des Schachts, also vor allem, was oben am Rand steht
+vec3 altewelt(vec3 d, float h, out bool vor) {
+    float t; vec3 c; vor = false; if (h > 0.0) {
         if (d.y > -1e-4) return umwelt(d); t = -h / d.y; vec2 p = d.xz * t; if (max(abs(p.x), abs(p.y)) > BL) return rasen(p); }
-    if (fluegel(d, h, c)) return c * Grund.a;
-    vec2 w = BL / max(abs(d.xz), vec2(1e-5)); t = min(w.x, w.y); float y = d.y * t; if (y > -h) return umwelt(d); return wand(d.xz * t / BL, w.x < w.y, (-h - y) / BL, false) * Grund.a;
+    if (fluegel(d, h, c)) { vor = h < 0.0; return c * Grund.a; }
+    vec2 w = BL / max(abs(d.xz), vec2(1e-5)); t = min(w.x, w.y); float y = d.y * t; if (y > -h) return umwelt(d); vor = h < 0.0; return wand(d.xz * t / BL, w.x < w.y, (-h - y) / BL, false) * Grund.a;
 }
 // Unscharf nach Entfernung: Spokes Loch und der Rasen darum bleiben scharf
 vec3 vorort(vec2 K) {
@@ -69,7 +70,9 @@ void main() {
         vec2 K = kamera(P, Kamera) / Asp + 0.5; c = vorort(K); if (ab >= 0.0) c = mix(texture(InSampler, texCoord).rgb, c, bleibt); f = texture(FigurSampler, texCoord);
         if (ab >= 0.0) f *= step(zufall(floor(P * 90.0)), 1.0 - ab / 0.28);
     } else if (alt) {
-        vec2 K = kamera(P, Kamera); int n = abs(Hoehe.x - Hoehe.y) + abs(Blick.x - Blick.y) * 40.0 < 0.02 ? 1 : 10; for (int i = 0; i < n; i++) { float k = (float(i) + korn) / float(n); vec2 v = n > 1 ? (fract(0.5 + float(i) * vec2(0.7548777, 0.5698403)) - 0.5) / OutSize.y : vec2(0.0); c += altewelt(um(roll(normalize(vec3(K + v, -F)), mix(Blick.z, Blick.w, k)), mix(Blick.x, Blick.y, k)), mix(Hoehe.x, Hoehe.y, k)); } c /= float(n); f = texture(FigurSampler, texCoord);
+        vec2 K = kamera(P, Kamera); vec3 h = vec3(0.0); float a = 0.0; int n = abs(Hoehe.x - Hoehe.y) + abs(Blick.x - Blick.y) * 40.0 < 0.02 ? 1 : 10; for (int i = 0; i < n; i++) { float k = (float(i) + korn) / float(n); vec2 v = n > 1 ? (fract(0.5 + float(i) * vec2(0.7548777, 0.5698403)) - 0.5) / OutSize.y : vec2(0.0); bool vor; vec3 x = altewelt(um(roll(normalize(vec3(K + v, -F)), mix(Blick.z, Blick.w, k)), mix(Blick.x, Blick.y, k)), mix(Hoehe.x, Hoehe.y, k), vor); if (vor) { c += x; a += 1.0; } else h += x; } c /= float(n); h /= float(n); a /= float(n); f = texture(FigurSampler, texCoord);
+        // An der Kante des Schachts deckt eine Figur zuerst den Himmel zu, sonst schiene er zwischen ihr und dem Holz durch
+        float r = 1.0 - f.a, u = r > 0.001 ? min(a, r) / r : a; c = a > 0.0 && a < 1.0 ? c / a * u + h / (1.0 - a) * (1.0 - u) : c + h;
     } else {
         bool frei = Fahrt.x < 0.0 && Fahrt.y < 0.02; int n = frei && abs(Fahrt.z - Fahrt.w) < 0.0006 ? 1 : 12; for (int i = 0; i < n; i++) { float k = n > 1 ? (float(i) + korn) / float(n) : 0.0; vec2 v = n > 1 && !frei ? (fract(0.5 + float(i) * vec2(0.7548777, 0.5698403)) - 0.5) / OutSize.y : vec2(0.0); c += frei ? spawn(P, k) : schacht(P + v, k); } c /= float(n);
         // Licht aus der Oeffnung

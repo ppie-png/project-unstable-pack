@@ -192,8 +192,8 @@
     {
      "sampler_name": "Stoff",
      "location": "unstable:spoke_stoff",
-     "width": 64,
-     "height": 64,
+     "width": 128,
+     "height": 128,
      "bilinear": false
     },
     {
@@ -247,8 +247,8 @@
     {
      "sampler_name": "Stoff",
      "location": "unstable:spoke_stoff",
-     "width": 64,
-     "height": 64,
+     "width": 128,
+     "height": 128,
      "bilinear": false
     },
     {
