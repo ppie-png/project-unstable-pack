@@ -29,13 +29,13 @@ void mitten(vec4 h[11], out vec3 m[9]) {
     m[4] = w + dreh(r, vec3(-2.0, 0.0, 0.0)) + dreh(vec3(h[4].zw, h[5].x), vec3(0.0, -6.0 * l.x, 0.0)); m[5] = w + dreh(r, vec3(2.0, 0.0, 0.0)) + dreh(h[5].yzw, vec3(0.0, -6.0 * l.y, 0.0)); m[6] = w + dreh(b, vec3(-4.2, 11.6, -2.3)) + dreh(h[6].xyz, vec3(5.75, -11.5, 0.0)); m[7] = w + dreh(b, vec3(4.2, 11.6, -2.3)) + dreh(vec3(h[6].w, h[7].xy), vec3(-5.75, -11.5, 0.0)); m[8] = h[9].yzw * 400.0;
 }
 // Halbmesser einer Kugel im Bild, auch weit aussen im Weitwinkel
-float weite(vec3 c, float r) { float d = length(c), sa = min(r / d, 0.99), ca = sqrt(1.0 - sa * sa), ct = -c.z / d, st = sqrt(1.0 - ct * ct), n = ct * ca - st * sa; return n < 0.12 ? 9.0 : 0.8 * sa / (ct * n) + 0.011; }
+float weite(vec3 c, float r) { float d = length(c), sa = min(r / d, 0.99), ca = sqrt(1.0 - sa * sa), ct = -c.z / d, st = sqrt(max(0.0, 1.0 - ct * ct)), n = ct * ca - st * sa; return n < 0.12 ? 9.0 : 0.8 * sa / (ct * n) + 0.011; }
 // die Haltung wird einmal je Bild gelesen, nicht je Bildpunkt
 void main() {
     vec2 p = fullscreen_triangle_position(); gl_Position = vec4(p, 0.0, 1.0); texCoord = p * 0.5 + 0.5;
     float t = vorher(StandSampler, 0); vec3 a = spalte(t), b = spalte(max(t - 0.0085, 0.0));
     Feld = lesen4(WegSampler, a, 60) * 2.0;
-    vec2 grund = vec2(lesen(WegSampler, a, 64), lesen(WegSampler, a, 65)) * 2.0; float da = vorher(StandSampler, 4); if (da > 0.2) { Feld = vec4(9.0, 9.0, -9.0, -9.0); grund = vec2(9.0, -9.0); }
+    vec2 grund = vec2(lesen(WegSampler, a, 64), lesen(WegSampler, a, 65)) * 2.0; float da = vorher(StandSampler, 4); if (da > 0.2 || t < 0.0) { Feld = vec4(9.0, 9.0, -9.0, -9.0); grund = vec2(9.0, -9.0); }
     Rest = uvec4(floatBitsToUint(grund.x), floatBitsToUint(grund.y), packe(lesen4(WegSampler, a, 66)), packe(lesen4(WegSampler, a, 70)));
     vec4 h[11], g[11]; lies(a, h); lies(b, g); if (t >= wert(WegSampler, 3, 59) * 4.0) h[9].x = 0.0; // ab dem Loslassen zeichnet wurf.fsh die Perle
     vec3 m[9], n[9]; mitten(h, m); mitten(g, n); float r[9] = float[9](7.7, 8.2, 6.8 * max(h[8].x * 2.0, 1.0), 6.8 * max(h[8].y * 2.0, 1.0), 6.8 * max(h[7].z * 2.0, 1.0), 6.8 * max(h[7].w * 2.0, 1.0), 14.3, 14.3, h[9].x * 14.5); uint u[9];

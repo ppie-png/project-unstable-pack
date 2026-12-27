@@ -2,5 +2,9 @@
  "wemmbu.anflug": {"sounds": [{"name": "unstable:wemmbu/anflug", "preload": true}]},
  "wemmbu.sog": {"sounds": [{"name": "unstable:wemmbu/sog", "preload": true}]},
  "spawn.sturz": {"sounds": [{"name": "unstable:spawn/sturz", "preload": true}]},
- "spawn.aufprall": {"sounds": [{"name": "unstable:spawn/aufprall", "preload": true}]}
+ "spawn.aufprall": {"sounds": [{"name": "unstable:spawn/aufprall", "preload": true}]},
+ "parrot.anflug": {"sounds": [{"name": "unstable:parrot/anflug", "preload": true}]},
+ "parrot.sog": {"sounds": [{"name": "unstable:parrot/sog", "preload": true}]},
+ "parrot.flug": {"sounds": [{"name": "unstable:parrot/flug", "preload": true}]},
+ "parrot.bruch": {"sounds": [{"name": "unstable:parrot/bruch", "preload": true}]}
 }

@@ -43,6 +43,15 @@
    "chars": [
     "\ue102"
    ]
+  },
+  {
+   "type": "bitmap",
+   "file": "unstable:font/zwei.png",
+   "height": 5,
+   "ascent": 5,
+   "chars": [
+    "\ue103"
+   ]
   }
  ]
 }
