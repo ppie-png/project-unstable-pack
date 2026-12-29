@@ -1,14 +1,106 @@
 {
- "wemmbu.anflug": {"sounds": [{"name": "unstable:wemmbu/anflug", "preload": true}]},
- "wemmbu.sog": {"sounds": [{"name": "unstable:wemmbu/sog", "preload": true}]},
- "spawn.sturz": {"sounds": [{"name": "unstable:spawn/sturz", "preload": true}]},
- "spawn.aufprall": {"sounds": [{"name": "unstable:spawn/aufprall", "preload": true}]},
- "parrot.anflug": {"sounds": [{"name": "unstable:parrot/anflug", "preload": true}]},
- "parrot.sog": {"sounds": [{"name": "unstable:parrot/sog", "preload": true}]},
- "parrot.flug": {"sounds": [{"name": "unstable:parrot/flug", "preload": true}]},
- "parrot.bruch": {"sounds": [{"name": "unstable:parrot/bruch", "preload": true}]},
- "spoke.anflug": {"sounds": [{"name": "unstable:spoke/anflug", "preload": true}]},
- "spoke.sog": {"sounds": [{"name": "unstable:spoke/sog", "preload": true}]},
- "spoke.flug": {"sounds": [{"name": "unstable:spoke/flug", "preload": true}]},
- "spoke.schlag": {"sounds": [{"name": "unstable:spoke/schlag", "preload": true}]}
+ "wemmbu.anflug": {
+  "sounds": [
+   {
+    "name": "unstable:wemmbu/anflug",
+    "preload": true
+   }
+  ]
+ },
+ "wemmbu.sog": {
+  "sounds": [
+   {
+    "name": "unstable:wemmbu/sog",
+    "preload": true
+   }
+  ]
+ },
+ "spawn.sturz": {
+  "sounds": [
+   {
+    "name": "unstable:spawn/sturz",
+    "preload": true
+   }
+  ]
+ },
+ "spawn.aufprall": {
+  "sounds": [
+   {
+    "name": "unstable:spawn/aufprall",
+    "preload": true
+   }
+  ]
+ },
+ "parrot.anflug": {
+  "sounds": [
+   {
+    "name": "unstable:parrot/anflug",
+    "preload": true
+   }
+  ]
+ },
+ "parrot.sog": {
+  "sounds": [
+   {
+    "name": "unstable:parrot/sog",
+    "preload": true
+   }
+  ]
+ },
+ "parrot.flug": {
+  "sounds": [
+   {
+    "name": "unstable:parrot/flug",
+    "preload": true
+   }
+  ]
+ },
+ "parrot.bruch": {
+  "sounds": [
+   {
+    "name": "unstable:parrot/bruch",
+    "preload": true
+   }
+  ]
+ },
+ "spoke.anflug": {
+  "sounds": [
+   {
+    "name": "unstable:spoke/anflug",
+    "preload": true
+   }
+  ]
+ },
+ "spoke.sog": {
+  "sounds": [
+   {
+    "name": "unstable:spoke/sog",
+    "preload": true
+   }
+  ]
+ },
+ "spoke.flug": {
+  "sounds": [
+   {
+    "name": "unstable:spoke/flug",
+    "preload": true
+   }
+  ]
+ },
+ "spoke.schlag": {
+  "sounds": [
+   {
+    "name": "unstable:spoke/schlag",
+    "preload": true
+   }
+  ]
+ },
+ "intro": {
+  "sounds": [
+   {
+    "name": "unstable:intro",
+    "stream": true
+   }
+  ]
+ }
 }

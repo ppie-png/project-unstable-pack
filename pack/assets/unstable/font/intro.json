@@ -1,0 +1,72 @@
+{
+ "providers": [
+  {
+   "type": "bitmap",
+   "file": "unstable:font/intro_titel.png",
+   "height": 17,
+   "ascent": 7,
+   "chars": [
+    "\ue500",
+    "\ue501",
+    "\ue502",
+    "\ue503",
+    "\ue504",
+    "\ue505",
+    "\ue506",
+    "\ue507",
+    "\ue508",
+    "\ue509",
+    "\ue50a",
+    "\ue50b",
+    "\ue50c",
+    "\ue50d",
+    "\ue50e",
+    "\ue50f",
+    "\ue510",
+    "\ue511",
+    "\ue512",
+    "\ue513",
+    "\ue514",
+    "\ue515",
+    "\ue516",
+    "\ue517",
+    "\ue518",
+    "\ue519",
+    "\ue51a",
+    "\ue51b"
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "unstable:font/intro_countdown.png",
+   "height": 15,
+   "ascent": 13,
+   "chars": [
+    "\ue520",
+    "\ue521",
+    "\ue522",
+    "\ue523",
+    "\ue524",
+    "\ue525",
+    "\ue526",
+    "\ue527",
+    "\ue528",
+    "\ue529",
+    "\ue52a",
+    "\ue52b",
+    "\ue52c",
+    "\ue52d",
+    "\ue52e",
+    "\ue52f",
+    "\ue530",
+    "\ue531",
+    "\ue540",
+    "\ue541",
+    "\ue542",
+    "\ue543",
+    "\ue544",
+    "\ue545"
+   ]
+  }
+ ]
+}
