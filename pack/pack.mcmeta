@@ -1,6 +1,103 @@
 {
   "pack": {
-    "description": "Project Unstable: rank icons",
+    "description": {
+      "text": "",
+      "extra": [
+        {
+          "text": "C",
+          "color": "#B44CFF",
+          "bold": true
+        },
+        {
+          "text": "o",
+          "color": "#BD52FB",
+          "bold": true
+        },
+        {
+          "text": "r",
+          "color": "#C758F7",
+          "bold": true
+        },
+        {
+          "text": "e",
+          "color": "#D05DF3",
+          "bold": true
+        },
+        {
+          "text": " ",
+          "color": "#DA63F0",
+          "bold": true
+        },
+        {
+          "text": "P",
+          "color": "#E369EC",
+          "bold": true
+        },
+        {
+          "text": "a",
+          "color": "#EC6EE8",
+          "bold": true
+        },
+        {
+          "text": "c",
+          "color": "#F674E4",
+          "bold": true
+        },
+        {
+          "text": "k",
+          "color": "#FF7AE0",
+          "bold": true
+        },
+        {
+          "text": " \u00bb ",
+          "color": "#6E7488"
+        },
+        {
+          "text": "O",
+          "color": "#FF991F"
+        },
+        {
+          "text": "f",
+          "color": "#FFA423"
+        },
+        {
+          "text": "f",
+          "color": "#FFAF27"
+        },
+        {
+          "text": "i",
+          "color": "#FFBA2B"
+        },
+        {
+          "text": "c",
+          "color": "#FFC52F"
+        },
+        {
+          "text": "i",
+          "color": "#FFD033"
+        },
+        {
+          "text": "a",
+          "color": "#FFDB37"
+        },
+        {
+          "text": "l",
+          "color": "#FFE63B"
+        },
+        {
+          "text": "\nUI, Ranks, Builds ",
+          "color": "#D2D8E6"
+        },
+        {
+          "text": "&",
+          "color": "#FFBA38"
+        },
+        {
+          "text": " Audio",
+          "color": "#D2D8E6"
+        }
+      ]
+    },
     "min_format": 46,
     "max_format": 9999,
     "pack_format": 46,
